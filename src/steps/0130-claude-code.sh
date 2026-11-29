@@ -41,11 +41,6 @@ skills_add mattpocock/skills \
 # Leaves out Emil's prototype, because mattpocock/skills takes the name.
 skills_add emilkowalski/skill apple-design
 
-# Leaves out Vercel's writing-guidelines, because mine in $ASSETS takes the name.
-skills_add vercel-labs/agent-skills \
-  vercel-composition-patterns \
-  vercel-react-best-practices vercel-react-view-transitions
-
 skills_add vercel-labs/agent-browser agent-browser
 
 # $ASSETS mirrors ~/.claude, except claude.json, which installs to ~/.claude.json.
