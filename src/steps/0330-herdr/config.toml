@@ -21,7 +21,7 @@ status_indicators = "symbols"
 tab_bar_position = "bottom"
 
 [ui.toast]
-delivery = "terminal"
+delivery = "off"
 
 [ui.sound]
-enabled = false
+enabled = true
