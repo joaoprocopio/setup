@@ -30,13 +30,13 @@ skills_add() {
   done
 }
 
-# Leaves out Matt's grilling, because mine in $ASSETS takes the name.
+# Leaves out Matt's grilling, research, and wayfinder, because mine in $ASSETS take the names.
 skills_add mattpocock/skills \
   ask-matt code-review codebase-design chief-of-staff diagnosing-bugs \
   domain-modeling grill-me grill-with-docs handoff implement implement-spec \
-  improve-codebase-architecture pr prototype research retro \
+  improve-codebase-architecture pr prototype retro \
   setup-matt-pocock-skills tdd teach to-questionnaire to-spec to-tickets \
-  triage wait-what wayfinder writing-for-agents
+  triage wait-what writing-for-agents
 
 # Leaves out Emil's prototype, because mattpocock/skills takes the name.
 skills_add emilkowalski/skill apple-design
