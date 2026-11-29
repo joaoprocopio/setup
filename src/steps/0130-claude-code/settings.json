@@ -32,8 +32,7 @@
   },
   "fastMode": false,
   "includeGitInstructions": false,
-  "language": "Português do Brasil",
-  "outputStyle": "Sharp",
+  "outputStyle": "Brief",
   "permissions": {
     "defaultMode": "auto",
     "deny": [
