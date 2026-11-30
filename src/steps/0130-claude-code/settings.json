@@ -16,6 +16,10 @@
   "disableWorkflows": true,
   "editorMode": "normal",
   "emojiCompletionEnabled": false,
+  "enabledPlugins": {
+    "cc-plugin-plugin-authoring@builtin": false,
+    "cc-plugin-promos@builtin": false
+  },
   "enableWorkflows": false,
   "env": {
     "CLAUDE_CODE_ATTRIBUTION_HEADER": "0",

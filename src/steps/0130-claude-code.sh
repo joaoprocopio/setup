@@ -38,10 +38,9 @@ skills_add mattpocock/skills \
   setup-matt-pocock-skills tdd teach to-questionnaire to-spec to-tickets \
   triage wait-what writing-for-agents
 
-# Leaves out Emil's prototype, because mattpocock/skills takes the name.
-skills_add emilkowalski/skill apple-design
-
 skills_add vercel-labs/agent-browser agent-browser
+
+skills_add joaoprocopio/playwright-best-practices playwright
 
 # $ASSETS mirrors ~/.claude, except claude.json, which installs to ~/.claude.json.
 mkdir -p ~/.claude
