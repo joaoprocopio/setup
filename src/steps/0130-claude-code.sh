@@ -30,13 +30,12 @@ skills_add() {
   done
 }
 
-# Leaves out Matt's grilling, research, and wayfinder, because mine in $ASSETS take the names.
 skills_add mattpocock/skills \
   ask-matt code-review codebase-design chief-of-staff diagnosing-bugs \
-  domain-modeling grill-me grill-with-docs handoff implement implement-spec \
-  improve-codebase-architecture pr prototype retro \
+  domain-modeling grill-me grill-with-docs grilling handoff implement implement-spec \
+  improve-codebase-architecture pr prototype research retro \
   setup-matt-pocock-skills tdd teach to-questionnaire to-spec to-tickets \
-  triage wait-what writing-for-agents
+  triage wait-what wayfinder writing-for-agents
 
 skills_add vercel-labs/agent-browser agent-browser
 
