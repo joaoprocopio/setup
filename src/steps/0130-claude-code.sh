@@ -39,7 +39,7 @@ skills_add mattpocock/skills \
 
 skills_add vercel-labs/agent-browser agent-browser
 
-skills_add joaoprocopio/playwright-best-practices playwright
+skills_add joaoprocopio/skills playwright writing
 
 # $ASSETS mirrors ~/.claude, except claude.json, which installs to ~/.claude.json.
 mkdir -p ~/.claude
