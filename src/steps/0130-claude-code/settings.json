@@ -7,6 +7,7 @@
     "pr": "",
     "sessionUrl": false
   },
+  "autoCompactEnabled": false,
   "autoContinueAtUsageLimit": false,
   "autoMemoryEnabled": false,
   "awaySummaryEnabled": false,
@@ -36,6 +37,7 @@
     "DO_NOT_TRACK": "1"
   },
   "fastMode": false,
+  "idleCompaction": false,
   "includeGitInstructions": false,
   "language": "Português Brasileiro",
   "outputStyle": "Brief",
