@@ -30,13 +30,6 @@ skills_add() {
   done
 }
 
-skills_add mattpocock/skills \
-  ask-matt code-review codebase-design chief-of-staff diagnosing-bugs \
-  domain-modeling grill-me grill-with-docs grilling handoff implement implement-spec \
-  improve-codebase-architecture pr prototype research retro \
-  setup-matt-pocock-skills tdd teach to-questionnaire to-spec to-tickets \
-  triage wait-what wayfinder writing-for-agents
-
 skills_add vercel-labs/agent-browser agent-browser
 
 skills_add joaoprocopio/skills playwright writing
