@@ -19,8 +19,12 @@
   "emojiCompletionEnabled": false,
   "enableArtifact": false,
   "enabledPlugins": {
+    "cc-plugin-easel@builtin": false,
+    "cc-plugin-example-prompts@builtin": false,
     "cc-plugin-plugin-authoring@builtin": false,
-    "cc-plugin-promos@builtin": false
+    "cc-plugin-promos@builtin": false,
+    "cc-plugin-tips@builtin": false,
+    "cc-plugin-verbs@builtin": false
   },
   "enableWorkflows": false,
   "env": {
