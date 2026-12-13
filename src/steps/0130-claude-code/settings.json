@@ -17,6 +17,7 @@
   "disableWorkflows": true,
   "editorMode": "normal",
   "emojiCompletionEnabled": false,
+  "enableArtifact": false,
   "enabledPlugins": {
     "cc-plugin-plugin-authoring@builtin": false,
     "cc-plugin-promos@builtin": false
