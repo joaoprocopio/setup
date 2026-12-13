@@ -71,6 +71,7 @@
     "type": "command"
   },
   "switchModelsOnFlag": false,
+  "syncClaudeAiSkills": false,
   "theme": "auto",
   "tui": "fullscreen",
   "useAutoModeDuringPlan": true,
