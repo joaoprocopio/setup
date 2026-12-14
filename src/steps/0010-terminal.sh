@@ -46,6 +46,9 @@ bindkey "${terminfo[kcbt]:-^[[Z}" reverse-menu-complete
 bindkey '^X^E' edit-command-line '^[w' kill-region '^[m' copy-prev-shell-word ' ' magic-space
 bindkey -s '^[l' '^q ls\n'
 
+# Word motions stop at every symbol, so Alt+Left walks a path one directory at a time, as Oh My Zsh's lib/completion.zsh set it.
+WORDCHARS=''
+
 export PATH="$HOME/bin:$HOME/.local/bin:/usr/local/bin:$PATH"
 
 eval "$(starship init zsh)"
