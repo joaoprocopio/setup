@@ -52,8 +52,9 @@ WORDCHARS=''
 # LS_COLORS colors ls, the Tab menu, and other tools that read it.
 eval "$(dircolors -b)"
 
-# Tab opens a menu that ignores case. Bun's block may have run compinit already.
+# Tab opens a menu that ignores case, completes the word around the cursor, and moves the cursor past it. Bun's block may have run compinit already.
 (( $+functions[compdef] )) || { autoload -Uz compinit && compinit }
+setopt complete_in_word always_to_end
 zstyle ':completion:*' menu select
 zstyle ':completion:*' matcher-list 'm:{[:lower:][:upper:]}={[:upper:][:lower:]}'
 zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS}
