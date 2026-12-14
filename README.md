@@ -21,7 +21,7 @@ To skip a step in one account, list it in `.setupignore` at the root of that acc
 ```text
 # no games on this machine
 prismlauncher
-0240-flstudio
+0330-flstudio
 ```
 
 When you run `install.sh` without step names, it skips the listed steps, and `--list` shows them as `ignored`. A step you name on the command line still runs. An unknown name in the file stops `install.sh` with the file and line number.
