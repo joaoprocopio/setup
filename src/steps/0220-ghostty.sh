@@ -33,8 +33,13 @@ fetch_signed "https://release.files.ghostty.org/$GHOSTTY_VERSION/$GHOSTTY_DIR.ta
 tar -xf "$GHOSTTY_DIR.tar.gz"
 
 cd "$GHOSTTY_DIR" || exit
-# -p also sets the binary path in the desktop file and the D-Bus and systemd services.
 "$WORK/$ZIG_DIR/zig" build -p "$HOME/.local" -Doptimize=ReleaseFast
+
+# The build writes a bare `ghostty`, and the GNOME session PATH has no ~/.local/bin.
+sed -Ei "s#^(TryExec|Exec|ExecStart)=ghostty#\1=$HOME/.local/bin/ghostty#" \
+  "$HOME/.local/share/applications/com.mitchellh.ghostty.desktop" \
+  "$HOME/.local/share/dbus-1/services/com.mitchellh.ghostty.service" \
+  "$HOME/.local/share/systemd/user/app-com.mitchellh.ghostty.service"
 
 # Follows the GNOME light or dark preference without a restart.
 mkdir -p "$HOME/.config/ghostty"
