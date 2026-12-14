@@ -38,8 +38,10 @@ eval "$(starship init zsh)"
 EOF
 
 # Every zsh reads ~/.zshenv, so an unmatched glob in `zsh -c` passes through instead of aborting.
+# ~/.zshenv runs before ~/.zshrc sources oh-my-zsh, which reads the update mode at load.
 rc_block ~/.zshenv <<'EOF'
 setopt NO_NOMATCH
+zstyle ':omz:update' mode auto
 EOF
 
 rc_block ~/.bashrc <<'EOF'
