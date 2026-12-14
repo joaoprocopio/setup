@@ -2,7 +2,7 @@
 source "$(dirname "$0")/../lib.sh"
 
 if is_admin; then
-  apt_install zsh git curl
+  apt_install zsh git curl starship
 fi
 
 if [ "$(getent passwd "$USER" | cut -d: -f7)" != "$(command -v zsh)" ]; then
@@ -14,6 +14,10 @@ if [ "$(getent passwd "$USER" | cut -d: -f7)" != "$(command -v zsh)" ]; then
   fi
 fi
 
+# Each run overwrites starship.toml.
+mkdir -p ~/.config
+starship preset plain-text-symbols -o ~/.config/starship.toml
+
 rc_block ~/.zshrc <<'EOF'
 alias docker-compose="docker compose"
 alias k="kubectl"
@@ -23,6 +27,8 @@ alias ls="ls --color=auto"
 alias ll="ls -lhaF --group-directories-first"
 
 export PATH="$HOME/bin:$HOME/.local/bin:/usr/local/bin:$PATH"
+
+eval "$(starship init zsh)"
 EOF
 
 # Every zsh reads ~/.zshenv, so an unmatched glob in `zsh -c` passes through instead of aborting.
