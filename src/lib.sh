@@ -112,6 +112,14 @@ rc_block() {
   cat "$WORK/rc" >"$file"
 }
 
+# Saves the zsh completion that a command prints, so zsh autoloads it instead of running the command at startup: zsh_completion <command> [args]...
+zsh_completion() {
+  local dir="$HOME/.local/share/zsh/site-functions"
+  mkdir -p "$dir"
+  "$@" >"$WORK/completion"
+  install -m 0644 "$WORK/completion" "$dir/_$(basename "$1")"
+}
+
 # Queues a manual follow-up, which install.sh prints after the last step.
 note() {
   printf '%s: %s\n' "$STEP" "$*" >>"${TOOLS_NOTES:-/dev/stderr}"

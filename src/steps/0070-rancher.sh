@@ -14,9 +14,7 @@ for name in rancher rancher-credential-vault; do
   install -m 0755 "$WORK/$binary" "$HOME/.local/bin/$name"
 done
 
-rc_block ~/.zshrc <<'EOF'
-source <("$HOME/.local/bin/rancher" completion zsh)
-EOF
+zsh_completion "$HOME/.local/bin/rancher" completion zsh
 
 "$HOME/.local/bin/rancher" --version
 
