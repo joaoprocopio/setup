@@ -49,6 +49,15 @@ bindkey -s '^[l' '^q ls\n'
 # Word motions stop at every symbol, so Alt+Left walks a path one directory at a time, as Oh My Zsh's lib/completion.zsh set it.
 WORDCHARS=''
 
+# LS_COLORS colors ls, the Tab menu, and other tools that read it.
+eval "$(dircolors -b)"
+
+# Tab opens a menu that ignores case. Bun's block may have run compinit already.
+(( $+functions[compdef] )) || { autoload -Uz compinit && compinit }
+zstyle ':completion:*' menu select
+zstyle ':completion:*' matcher-list 'm:{[:lower:][:upper:]}={[:upper:][:lower:]}'
+zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS}
+
 export PATH="$HOME/bin:$HOME/.local/bin:/usr/local/bin:$PATH"
 
 eval "$(starship init zsh)"
