@@ -2,12 +2,12 @@
 source "$(dirname "$0")/../lib.sh"
 
 # https://ghostty.org/docs/install/build
-GHOSTTY_VERSION="1.3.1"
+GHOSTTY_VERSION="1.4.0"
 GHOSTTY_PUBLIC_KEY="RWQlAjJC23149WL2sEpT/l0QKy7hMIFhYdQOFy0Z7z7PbneUgvlsnYcV"
 GHOSTTY_DIR="ghostty-$GHOSTTY_VERSION"
 
 # Ghostty builds only with the minimum_zig_version in its build.zig.zon, so Zig lives in $WORK.
-ZIG_VERSION="0.15.2"
+ZIG_VERSION="0.17.0"
 ZIG_PUBLIC_KEY="RWSGOq2NVecA2UPNdBUZykf1CCb147pkmdtYxgb3Ti+JO/wCYvhbAb/U"
 ZIG_DIR="zig-x86_64-linux-$ZIG_VERSION"
 
