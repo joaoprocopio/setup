@@ -108,17 +108,17 @@ as work ./src/install.sh --no-admin nope
 expect_exit 1 "an unknown step exits 1"
 
 as admin ./src/install.sh --admin --list
-expect_output "^0390-yq +done$" "admin --list shows yq done"
+expect_output "^0360-yq +done$" "admin --list shows yq done"
 as work ./src/install.sh --no-admin --list
-expect_output "^0390-yq +done$" "work --list shows yq done"
+expect_output "^0360-yq +done$" "work --list shows yq done"
 
-as admin "echo '# edit' >>src/steps/0390-yq.sh"
-as work "echo '# edit' >>src/steps/0390-yq.sh"
+as admin "echo '# edit' >>src/steps/0360-yq.sh"
+as work "echo '# edit' >>src/steps/0360-yq.sh"
 
 as admin ./src/install.sh --admin --list
-expect_output "^0390-yq +changed$" "admin --list shows an edited step as changed"
+expect_output "^0360-yq +changed$" "admin --list shows an edited step as changed"
 as work ./src/install.sh --no-admin --list
-expect_output "^0390-yq +waiting$" "work --list shows an edited step as waiting"
+expect_output "^0360-yq +waiting$" "work --list shows an edited step as waiting"
 
 echo
 if [ "$FAILURES" -gt 0 ]; then
