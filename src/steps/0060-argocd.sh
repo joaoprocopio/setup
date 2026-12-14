@@ -13,6 +13,5 @@ curl -fsSL "$base/cli_checksums.txt" -o "$WORK/checksums.txt"
 install -m 0755 "$WORK/$binary" "$HOME/.local/bin/argocd"
 
 zsh_completion "$HOME/.local/bin/argocd" completion zsh
-rc_drop ~/.zshrc
 
 "$HOME/.local/bin/argocd" version --client --short

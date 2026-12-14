@@ -18,6 +18,5 @@ echo "$sha256  $WORK/$binary" | sha256sum --check --strict
 install -m 0755 "$WORK/$binary" "$HOME/.local/bin/yq"
 
 zsh_completion "$HOME/.local/bin/yq" shell-completion zsh
-rc_drop ~/.zshrc
 
 "$HOME/.local/bin/yq" --version

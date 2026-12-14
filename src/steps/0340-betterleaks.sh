@@ -16,4 +16,3 @@ tar -xzf "$WORK/$tarball" -C "$WORK/betterleaks" betterleaks
 install -m 0755 "$WORK/betterleaks/betterleaks" "$HOME/.local/bin/betterleaks"
 
 zsh_completion "$HOME/.local/bin/betterleaks" completion zsh
-rc_drop ~/.zshrc

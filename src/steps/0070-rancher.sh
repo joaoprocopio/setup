@@ -15,7 +15,6 @@ for name in rancher rancher-credential-vault; do
 done
 
 zsh_completion "$HOME/.local/bin/rancher" completion zsh
-rc_drop ~/.zshrc
 
 "$HOME/.local/bin/rancher" --version
 
