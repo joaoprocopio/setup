@@ -61,7 +61,7 @@
   },
   "prefersReducedMotion": true,
   "promptSuggestionEnabled": false,
-  "remoteControlAtStartup": false,
+  "remoteControlAtStartup": true,
   "showThinkingSummaries": false,
   "showTurnDuration": false,
   "spinnerTipsEnabled": false,
