@@ -26,6 +26,14 @@ alias dkc="docker compose"
 alias ls="ls --color=auto"
 alias ll="ls -lhaF --group-directories-first"
 
+# Ghostty sends arrows and Delete with Shift, Alt, or Ctrl as ESC[1;<mod>X and ESC[3;<mod>~, which zsh prints as text unless bound.
+for mod in 2 3 4 5 6 7; do
+  bindkey "^[[1;${mod}A" up-line-or-history "^[[1;${mod}B" down-line-or-history
+  bindkey "^[[1;${mod}C" forward-char "^[[1;${mod}D" backward-char "^[[3;${mod}~" delete-char
+done
+bindkey '^[[1;3C' forward-word '^[[1;3D' backward-word '^[[1;5C' forward-word '^[[1;5D' backward-word
+bindkey '^[[3;3~' kill-word '^[[3;5~' kill-word
+
 export PATH="$HOME/bin:$HOME/.local/bin:/usr/local/bin:$PATH"
 
 eval "$(starship init zsh)"
