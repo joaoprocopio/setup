@@ -112,6 +112,26 @@ rc_block() {
   cat "$WORK/rc" >"$file"
 }
 
+# Removes the step's block that rc_block wrote: rc_drop <file>
+rc_drop() {
+  local file=$1
+  [ -f "$file" ] || return 0
+  RC_BEGIN="# >>> tools: $STEP >>>" RC_END="# <<< tools: $STEP <<<" awk '
+    $0 == ENVIRON["RC_BEGIN"] { skip = 1; next }
+    $0 == ENVIRON["RC_END"] { skip = 0; next }
+    !skip
+  ' "$file" >"$WORK/rc"
+  cat "$WORK/rc" >"$file"
+}
+
+# Saves the zsh completion that a command prints, so zsh autoloads it instead of running the command at startup: zsh_completion <command> [args]...
+zsh_completion() {
+  local dir="$HOME/.local/share/zsh/site-functions"
+  mkdir -p "$dir"
+  "$@" >"$WORK/completion"
+  install -m 0644 "$WORK/completion" "$dir/_$(basename "$1")"
+}
+
 # Queues a manual follow-up, which install.sh prints after the last step.
 note() {
   printf '%s: %s\n' "$STEP" "$*" >>"${TOOLS_NOTES:-/dev/stderr}"
