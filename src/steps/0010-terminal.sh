@@ -25,6 +25,23 @@ alias dk="docker"
 alias dkc="docker compose"
 alias ls="ls --color=auto"
 alias ll="ls -lhaF --group-directories-first"
+alias grep="grep --color=auto"
+alias diff="diff --color=auto"
+
+# Debian's /etc/zsh/zshrc sets no HISTFILE, so without this zsh keeps no history on disk.
+HISTFILE=~/.zsh_history
+HISTSIZE=20000
+SAVEHIST=20000
+setopt share_history extended_history hist_ignore_all_dups hist_ignore_space hist_verify
+
+# A leading # comments out the line, and Ctrl+S no longer freezes the terminal.
+setopt interactive_comments
+unsetopt flow_control
+
+# Pasted or typed URLs get ? and & quoted.
+autoload -Uz bracketed-paste-magic url-quote-magic
+zle -N bracketed-paste bracketed-paste-magic
+zle -N self-insert url-quote-magic
 
 # Ghostty sends arrows and Delete with Shift, Alt, or Ctrl as ESC[1;<mod>X and ESC[3;<mod>~, which zsh prints as text unless bound.
 for mod in 2 3 4 5 6 7; do
@@ -52,12 +69,15 @@ WORDCHARS=''
 # LS_COLORS colors ls, the Tab menu, and other tools that read it.
 eval "$(dircolors -b)"
 
-# Tab opens a menu that ignores case, completes the word around the cursor, and moves the cursor past it. Bun's block may have run compinit already.
+# Tab opens a menu grouped by kind that ignores case, matches mid-word, completes the word around the cursor, and moves the cursor past it. Bun's block may have run compinit already.
 (( $+functions[compdef] )) || { autoload -Uz compinit && compinit }
 setopt complete_in_word always_to_end
 zstyle ':completion:*' menu select
-zstyle ':completion:*' matcher-list 'm:{[:lower:][:upper:]}={[:upper:][:lower:]}'
+zstyle ':completion:*' matcher-list 'm:{[:lower:][:upper:]}={[:upper:][:lower:]}' 'r:|=*' 'l:|=* r:|=*'
 zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS}
+zstyle ':completion:*' special-dirs true
+zstyle ':completion:*' group-name ''
+zstyle ':completion:*' format 'Completing %d'
 
 export PATH="$HOME/bin:$HOME/.local/bin:/usr/local/bin:$PATH"
 
