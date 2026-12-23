@@ -38,9 +38,6 @@ claude plugin marketplace update joaoprocopio
 claude plugin install jp@joaoprocopio
 claude plugin update jp@joaoprocopio
 
-# Earlier versions of this step copied these, and the copies would load next to the plugin's.
-rm -rf ~/.claude/skills/{playwright,writing} ~/.claude/output-styles/brief.md
-
 # $ASSETS mirrors ~/.claude, except claude.json, which installs to ~/.claude.json.
 mkdir -p ~/.claude
 rsync -a --omit-dir-times --exclude=/settings.json --exclude=/claude.json \
