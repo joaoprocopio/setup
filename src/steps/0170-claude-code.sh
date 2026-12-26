@@ -32,12 +32,6 @@ skills_add() {
 
 skills_add vercel-labs/agent-browser agent-browser
 
-# `marketplace add` and `install` skip what is already there, so a rerun needs both updates.
-claude plugin marketplace add joaoprocopio/skills
-claude plugin marketplace update joaoprocopio
-claude plugin install jp@joaoprocopio
-claude plugin update jp@joaoprocopio
-
 # $ASSETS mirrors ~/.claude, except claude.json, which installs to ~/.claude.json.
 mkdir -p ~/.claude
 rsync -a --omit-dir-times --exclude=/settings.json --exclude=/claude.json \

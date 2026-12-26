@@ -68,11 +68,6 @@
     "mode": "replace",
     "verbs": ["Working"]
   },
-  "statusLine": {
-    "command": "~/.claude/statusline.sh",
-    "refreshInterval": 30,
-    "type": "command"
-  },
   "switchModelsOnFlag": false,
   "syncClaudeAiSkills": false,
   "theme": "auto",
