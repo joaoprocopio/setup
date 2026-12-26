@@ -17,7 +17,7 @@
   "disableWorkflows": true,
   "editorMode": "normal",
   "emojiCompletionEnabled": false,
-  "enableArtifact": false,
+  "enableArtifact": true,
   "enabledPlugins": {
     "cc-plugin-easel@builtin": false,
     "cc-plugin-example-prompts@builtin": false,
