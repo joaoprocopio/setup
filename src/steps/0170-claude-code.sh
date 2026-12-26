@@ -2,9 +2,7 @@
 source "$(dirname "$0")/../lib.sh"
 
 # https://code.claude.com/docs/en/setup
-if ! command -v claude >/dev/null; then
-  curl -fsSL https://claude.ai/install.sh | bash
-fi
+curl -fsSL https://claude.ai/install.sh | bash
 
 # $ASSETS mirrors ~/.claude, except claude.json, which installs to ~/.claude.json.
 mkdir -p ~/.claude
