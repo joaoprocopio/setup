@@ -1,36 +1,10 @@
 #!/usr/bin/env bash
 source "$(dirname "$0")/../lib.sh"
 
-needs fnm
-
 # https://code.claude.com/docs/en/setup
 if ! command -v claude >/dev/null; then
   curl -fsSL https://claude.ai/install.sh | bash
 fi
-
-# fnm puts node on PATH only in ~/.zshrc, which bash does not read.
-eval "$(fnm env --shell bash)"
-needs fnm npm
-
-# agent-browser uses the Chrome from the chrome step.
-npm install --global agent-browser
-
-# `skills add` exits 0 on a skill it cannot find, so this checks that each one landed.
-skills_add() {
-  local repo=$1 skill
-  shift
-  for skill in "$@"; do rm -rf ~/.claude/skills/"$skill"; done
-  DO_NOT_TRACK=1 npx --yes skills@latest add "$repo" \
-    --global --agent claude-code --copy --yes --skill "$@"
-  for skill in "$@"; do
-    if [ ! -f ~/.claude/skills/"$skill"/SKILL.md ]; then
-      echo "$repo has no skill named $skill" >&2
-      exit 1
-    fi
-  done
-}
-
-skills_add vercel-labs/agent-browser agent-browser
 
 # $ASSETS mirrors ~/.claude, except claude.json, which installs to ~/.claude.json.
 mkdir -p ~/.claude
