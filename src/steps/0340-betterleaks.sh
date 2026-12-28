@@ -15,4 +15,7 @@ mkdir "$WORK/betterleaks"
 tar -xzf "$WORK/$tarball" -C "$WORK/betterleaks" betterleaks
 install -m 0755 "$WORK/betterleaks/betterleaks" "$HOME/.local/bin/betterleaks"
 
-zsh_completion "$HOME/.local/bin/betterleaks" completion zsh
+"$HOME/.local/bin/betterleaks" version
+
+# Betterleaks 2 dropped the completion command, and the file from version 1 calls it on every Tab and gets an error.
+rm -f "$HOME/.local/share/zsh/site-functions/_betterleaks"
